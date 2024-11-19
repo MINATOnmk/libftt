@@ -1,22 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
+/*   ft_lstlast_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/01 20:22:18 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/04 16:59:45 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/11/07 19:35:11 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/11/10 15:23:38 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstadd_front(t_list **lst, t_list *new)
+t_list	*ft_lstlast(t_list *lst)
 {
-	if (lst != NULL && new != NULL)
+	if (!lst)
+		return (NULL);
+	while (lst->next)
 	{
-		new->next = *lst;
-		*lst = new;
+		lst = lst->next;
 	}
+	return (lst);
 }

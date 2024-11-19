@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 21:17:42 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/27 22:13:50 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/10 15:34:18 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	int		i;
 
 	i = 0;
+	if (s == NULL || !f)
+		return (NULL);
 	lens = ft_strlen(s);
 	ptr = (char *) malloc(sizeof(char) * lens + 1);
 	if (!s || !ptr)

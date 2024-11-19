@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 09:53:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/30 23:32:59 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/07 18:16:20 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 
 void	ft_putendl_fd(char *s, int fd)
 {
-	while (*s != '\0')
+	if (s != NULL && fd >= 0)
 	{
-		write(fd, s, 1);
-		s++;
+		while (*s != '\0')
+		{
+			write(fd, s, 1);
+			s++;
+		}
+		write(fd, "\n", 1);
 	}
-	write(fd, "\n", 1);
 }

@@ -5,48 +5,50 @@
 #                                                     +:+ +:+         +:+      #
 #    By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2024/11/03 23:53:12 by oaitlhaj          #+#    #+#              #
-#    Updated: 2024/11/06 11:15:07 by mboulagh         ###   ########.fr        #
+#    Created: 2024/11/08 23:44:23 by mboulagh          #+#    #+#              #
+#    Updated: 2024/11/17 17:46:13 by mboulagh         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-CC = cc
-FLAGS = -Wall -Wextra -Werror
 NAME = libft.a
-.PHONY : all bonus clean fclean re
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
 
-SRCS = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c \
-       ft_isprint.c ft_strlen.c ft_memset.c ft_bzero.c \
-       ft_memcpy.c ft_memmove.c ft_strlcpy.c ft_strlcat.c \
-       ft_calloc.c ft_strdup.c ft_toupper.c ft_tolower.c \
-       ft_strchr.c ft_strncmp.c ft_memchr.c ft_memcmp.c \
-       ft_strnstr.c ft_atoi.c ft_strrchr.c ft_substr.c \
-       ft_strjoin.c ft_strtrim.c ft_itoa.c ft_split.c \
-       ft_strmapi.c ft_striteri.c ft_putchar_fd.c \
-       ft_putstr_fd.c ft_putendl_fd.c ft_putnbr_fd.c \
+AR = ar rc
+SRC = ft_isalpha.c ft_isdigit.c ft_isalnum.c \
+      ft_isascii.c ft_isprint.c ft_toupper.c \
+      ft_tolower.c ft_strlen.c ft_strchr.c \
+      ft_strrchr.c ft_strlcpy.c ft_strlcat.c \
+      ft_strncmp.c ft_strnstr.c ft_memset.c \
+      ft_bzero.c ft_memcpy.c ft_memmove.c \
+      ft_memchr.c ft_memcmp.c ft_atoi.c \
+      ft_calloc.c ft_strdup.c ft_substr.c \
+      ft_strjoin.c ft_strtrim.c ft_split.c \
+      ft_itoa.c ft_strmapi.c ft_striteri.c \
+      ft_putchar_fd.c ft_putstr_fd.c ft_putendl_fd.c \
+      ft_putnbr_fd.c
 
-SRCB = ft_lstnew.c ft_lstadd_front.c ft_lstsize.c ft_lstlast.c \
-	    ft_lstadd_back.c ft_lstdelone.c ft_lstclear.c \
-	    ft_lstiter.c 
+BONUS = ft_lstnew_bonus.c ft_lstadd_front_bonus.c ft_lstsize_bonus.c \
+        ft_lstlast_bonus.c ft_lstadd_back_bonus.c ft_lstdelone_bonus.c \
+        ft_lstclear_bonus.c ft_lstiter_bonus.c ft_lstmap_bonus.c
 
-OBJS = $(SRCS:.c=.o)
-OBJB = $(SRCB:.c=.o)
+OBJ = $(SRC:.c=.o)
+OBB = $(BONUS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	ar rcs $(NAME) $(OBJS)
+$(NAME) : $(OBJ)
 
-bonus: $(NAME) $(OBJB)
-	ar rcs $(NAME) $(OBJB) 
+bonus: $(OBB)
 
-%.o: %.c
+%.o : %.c libft.h
 	$(CC) $(CFLAGS) -c $< -o $@
+	$(AR) $(NAME) $@
 
 clean:
-	rm -f $(OBJS) $(OBJB)
+	rm -f $(OBJ) $(OBB)
 
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re: clean all

@@ -1,25 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstnew.c                                        :+:      :+:    :+:   */
+/*   ft_lstadd_front_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/01 20:12:30 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/04 16:54:43 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/11/07 19:34:52 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/11/10 17:19:26 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstnew(void *content)
+void	ft_lstadd_front(t_list **lst, t_list *new)
 {
-	t_list	*ptr;
-
-	ptr = malloc(sizeof(t_list));
-	if (!ptr)
-		return (NULL);
-	ptr->next = NULL;
-	ptr->content = content;
-	return (ptr);
+	if (!new || !lst)
+		return ;
+	new->next = *lst;
+	*lst = new;
 }

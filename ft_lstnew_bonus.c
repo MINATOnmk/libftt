@@ -1,28 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstclear.c                                      :+:      :+:    :+:   */
+/*   ft_lstnew_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/02 17:20:34 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/05 01:01:35 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/11/07 19:35:24 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/11/10 17:19:50 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstclear(t_list **lst, void (*del)(void *))
+t_list	*ft_lstnew(void *content)
 {
-	t_list	*ptr;
+	t_list	*list;
 
-	ptr = *lst;
-	if (lst)
-	{
-		while (ptr != NULL)
-		{
-			ft_lstdelone(ptr, del);
-			ptr = ptr->next;
-		}
-	}
+	list = malloc(sizeof(t_list));
+	if (!list)
+		return (NULL);
+	list->content = content;
+	list->next = NULL;
+	return (list);
 }

@@ -1,30 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstsize.c                                       :+:      :+:    :+:   */
+/*   ft_lstclear_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/01 22:46:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/04 16:58:44 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/11/07 19:34:57 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/11/10 15:07:49 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_lstsize(t_list *lst)
+void	ft_lstclear(t_list **lst, void (*del)(void*))
 {
-	t_list	*ptr;
-	int		i;
+	t_list	*t;
 
-	ptr = lst;
-	i = 0;
-	if (!ptr)
-		return (0);
-	while (ptr)
+	if (!lst || !del || !*lst)
+		return ;
+	while (*lst)
 	{
-		ptr = ptr->next;
-		i++;
+		t = (*lst)->next;
+		ft_lstdelone(*lst, del);
+		*lst = t;
 	}
-	return (i);
+	*lst = NULL;
 }

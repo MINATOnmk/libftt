@@ -5,14 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/25 09:38:14 by oaitlhaj          #+#    #+#             */
-/*   Updated: 2024/10/30 23:31:36 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/11/07 19:34:23 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/11/07 20:12:00 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	check(const char c, char const *set)
+static int	check(const char c, char const *set)
 {
 	int	i;
 

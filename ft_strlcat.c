@@ -6,41 +6,33 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/04 16:09:54 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/04 19:22:56 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/10 16:17:26 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
+	size_t	i;
+	size_t	j;
 	size_t	dlen;
 	size_t	slen;
-	size_t	cat_str;
-	size_t	i;
 
-	i = 0;
-	dlen = ft_strlen(dst);
 	slen = ft_strlen(src);
-	if (dstsize <= dlen)
-		return (dstsize + slen);
-	cat_str = dstsize - dlen - 1;
-	while (i < cat_str && src[i] != '\0')
+	j = 0;
+	if (!dst && !size)
+		return (slen);
+	dlen = ft_strlen(dst);
+	i = dlen;
+	if (size <= dlen)
+		return (slen + size);
+	while ((src[j] != '\0') && i < size - 1)
 	{
-		dst[dlen + i] = src[i];
+		dst[i] = src[j];
 		i++;
+		j++;
 	}
-	dst[dlen + i] = '\0';
-	return (dlen + slen);
+	dst[i] = '\0';
+	return (slen + dlen);
 }
-
-// int main ()
-// {
-// 	char dst[]= "";
-// 	char src[]= "fffffffffffff";   
-
-// 	printf("%lu\n",strlcat(dst,src,11));      //  seg  in  NULL
-
-// 	printf("dst  ={%s}    dlen  ==%lu   \n ",dst,strlen(dst)); 
-// 	printf("src  ={%s}    slen  ==%lu    \n",src,strlen(src));
-// }

@@ -6,16 +6,13 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 14:37:11 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/04 21:48:04 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/10 15:32:39 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-#include "libft.h"
-#include <stdio.h>
-
-int	contw(char *str, char c, int *n1, int *n2)
+static int	contw(char *str, char c, int *n1, int *n2)
 {
 	int	cont;
 
@@ -34,7 +31,7 @@ int	contw(char *str, char c, int *n1, int *n2)
 	return (cont);
 }
 
-int	get_index(char *str, int end, char c, int *beg)
+static int	get_index(char *str, int end, char c, int *beg)
 {
 	while (str[end] != '\0')
 	{
@@ -49,22 +46,22 @@ int	get_index(char *str, int end, char c, int *beg)
 	return (end);
 }
 
-char	**allc_failed(char **ptr, int word, char *s, char c)
+static char	**allc_failed(char **ptr, int word, char *s, char c)
 {
 	int	i ;
 	int	start;
-	int	w;
 	int	end;
 
-	w = contw(s, c, &end, &i);
+	end = 0;
+	i = 0;
 	while (i < word)
 	{
 		end = get_index(s, end, c, &start);
 		ptr[i] = (char *)malloc((end - start + 1) * sizeof(char));
 		if (!ptr[i])
 		{
-			while (w >= 0)
-				free(ptr[w--]);
+			while (i >= 0)
+				free(ptr[i--]);
 			free(ptr);
 			return (NULL);
 		}
@@ -81,9 +78,13 @@ char	**ft_split(char const *s, char c)
 	int		start;
 	int		i;
 
+	if (s == NULL)
+		return (NULL);
 	word = contw((char *)s, c, &i, &end);
 	ptr = (char **)malloc(sizeof(char *) * (word + 1));
-	if (!ptr || !allc_failed(ptr, word, (char *)s, c))
+	if (!ptr)
+		return (NULL);
+	if (!allc_failed(ptr, word, (char *)s, c))
 		return (NULL);
 	ptr[word] = NULL;
 	while (i < word)
@@ -94,16 +95,3 @@ char	**ft_split(char const *s, char c)
 	}
 	return (ptr);
 }
-	 int main()
-	 {
-	 	char *s = "      split       this for   me  !       ";
-		int i = 0;
-	 	char **result = ft_split(s, ' ');
-		while (result[i])
-		{
-			printf("%s\n",result[i]);
-			i++;
-			}
-			if (result[4][0]=='!')
-				puts("ahhh ")	;
-			}

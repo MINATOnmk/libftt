@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/30 23:35:31 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/31 16:39:29 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/10 17:11:44 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size_t	s_len;
 	size_t	sub_len;
 
-	sub_len = 1;
+	if (!s)
+		return (NULL);
+	sub_len = 0;
 	s_len = ft_strlen(s);
 	if (start >= s_len)
 		return (ft_strdup(""));

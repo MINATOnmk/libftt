@@ -6,12 +6,16 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 09:43:11 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/24 09:46:33 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/07 18:15:42 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
 void	ft_putchar_fd(char c, int fd)
 {
-	write(fd, &c, 1);
+	if (fd >= 0)
+	{
+		write(fd, &c, 1);
+	}
 }

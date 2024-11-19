@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 17:46:34 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/29 16:59:08 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/16 19:13:00 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	*ft_memmove(void *dst, const void *src, size_t len)
 	lent = len;
 	if (!dst && !src)
 		return (NULL);
-	if (dst < src)
+	if (dst <= src)
 		ft_memcpy(dst, src, len);
 	else
 	{

@@ -6,16 +6,20 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 09:47:36 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/24 09:55:33 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/07 18:17:18 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
 void	ft_putstr_fd(char *s, int fd)
 {
-	while (*s != '\0')
+	if (s != NULL && fd >= 0)
 	{
-		write(fd, s, 1);
-		s++;
+		while (*s != '\0')
+		{
+			write(fd, s, 1);
+			s++;
+		}
 	}
 }

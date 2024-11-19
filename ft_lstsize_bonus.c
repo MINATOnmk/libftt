@@ -1,27 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstlast.c                                       :+:      :+:    :+:   */
+/*   ft_lstsize_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/01 22:51:17 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/04 16:54:32 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/11/07 19:35:29 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/11/10 17:15:22 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstlast(t_list *lst)
+int	ft_lstsize(t_list *lst)
 {
-	t_list	*ptr;
+	int	i;
 
 	if (!lst)
-		return (NULL);
-	ptr = lst;
-	while (ptr->next)
+		return (0);
+	i = 0;
+	while (lst)
 	{
-		ptr = ptr->next;
+		i++;
+		lst = lst->next;
 	}
-	return (ptr);
+	return (i);
 }

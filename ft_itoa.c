@@ -6,20 +6,18 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 10:26:40 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/30 22:27:06 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/16 19:10:37 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	nb_len(int n, int *ptr)
+static int	nb_len(int n, int *ptr)
 {
 	int	cont;
 
 	cont = 0;
-	if (n == 0)
-		return (2);
-	else if (n < 0)
+	if (n < 0)
 		cont++;
 	while (n)
 	{

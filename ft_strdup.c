@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/25 14:59:18 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/10/27 22:44:20 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/11/07 12:35:45 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ char	*ft_strdup(const char *s1)
 {
 	char		*ptr;
 	size_t		len;
-	long		i;
+	size_t		i;
 
 	len = ft_strlen(s1);
 	i = 0;
